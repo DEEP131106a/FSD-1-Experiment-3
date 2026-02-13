@@ -1,28 +1,99 @@
 .card {
-  border: 1px solid #e1e4e8;
-  border-radius: 8px;
-  padding: 24px;
-  background-color: #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: box-shadow 0.2s;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 28px;
   width: 100%;
-  box-sizing: border-box;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), transparent, rgba(16, 185, 129, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
 .card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.25),
+    0 0 40px rgba(245, 158, 11, 0.05);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Role badge styles */
+.card-role {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.role-person {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.role-student {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.role-teacher {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.25);
 }
 
 .card h2 {
-  font-size: 1.25rem;
-  margin: 0 0 12px 0;
-  color: #24292e;
-  font-weight: 600;
+  font-size: 1.35rem;
+  margin: 0 0 14px 0;
+  color: #f1f5f9;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .card p {
-  margin: 8px 0;
-  color: #586069;
-  line-height: 1.6;
-  font-size: 1rem;
+  margin: 6px 0;
+  color: rgba(148, 163, 184, 0.8);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.card p strong {
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.card p em {
+  color: rgba(148, 163, 184, 0.6);
+  font-style: italic;
+}
+
+.card-intro {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
